@@ -1,0 +1,30 @@
+# cFS PSP -- Core Flight System : Platform Support Package
+
+# Copyright (c) 2026 Space Cubics
+# SPDX-License-Identifier: Apache-2.0
+
+config CFS_PSP
+	bool "Enable cFS PSP Support"
+	depends on CFS_OSAL
+	select REBOOT
+	help
+	  This option enables the Core Flight System (cFS) Platform Support
+	  Package (PSP). The PSP provides OS_Application_Startup, so the
+	  application must not define it. The application must define
+	  GLOBAL_CONFIGDATA, which the cFE build normally generates.
+
+	  The devicetree chosen node cfs,psp-reserved-memory must point to a
+	  zephyr,memory-region node. Its region holds the boot record,
+	  exception log, reset area, volatile disk, CDS and user reserved
+	  area. CFE_PSP_SetupReservedMemoryMap fails with a panic when the
+	  sizes in GLOBAL_CONFIGDATA do not fit.
+
+if CFS_PSP
+
+config APP_LINK_WITH_PSP_PUBLIC_API
+	bool "Link 'app' with PSP public API"
+	default y
+	help
+	  Add PSP public header files to the 'app' include path.
+
+endif # CFS_PSP

@@ -1,0 +1,6 @@
+name: psp
+build:
+  cmake: zephyr
+  kconfig: zephyr/Kconfig
+  depends:
+    - osal
