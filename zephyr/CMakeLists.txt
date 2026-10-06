@@ -1,9 +1,10 @@
 if(CONFIG_CFS_PSP)
   set(CFE_SYSTEM_PSPNAME "generic-zephyr")
 
-  # The PSP reads cFE's target_config.h (GLOBAL_CONFIGDATA). cFE is not a
-  # Zephyr module, so locate its source tree in the west workspace.
-  set(CFE_SOURCE_DIR "${WEST_TOPDIR}/modules/cfe" CACHE PATH
+  # The PSP reads cFE's target_config.h (GLOBAL_CONFIGDATA). Zephyr knows
+  # the directories of all modules before it adds the first one, so this
+  # works although cFE is added after the PSP.
+  set(CFE_SOURCE_DIR "${ZEPHYR_CFE_MODULE_DIR}" CACHE PATH
       "cFE source tree providing cmake/target/inc/target_config.h")
   if(NOT EXISTS "${CFE_SOURCE_DIR}/cmake/target/inc/target_config.h")
     message(FATAL_ERROR
