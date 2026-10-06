@@ -235,10 +235,17 @@ int32 CFE_PSP_GetKernelTextSegmentInfo(cpuaddr *PtrToKernelSegment, uint32 *Size
         return CFE_PSP_ERROR;
     }
 
+#ifdef CONFIG_ARCH_POSIX
+    /* The host linker lays out the image and defines no text region symbols. */
+    *PtrToKernelSegment  = 0;
+    *SizeOfKernelSegment = 0;
+    return CFE_PSP_ERROR_NOT_IMPLEMENTED;
+#else
     /* Kernel and cFE share one image. */
     *PtrToKernelSegment  = (cpuaddr)__text_region_start;
     *SizeOfKernelSegment = (uint32)(__text_region_end - __text_region_start);
     return CFE_PSP_SUCCESS;
+#endif
 }
 
 int32 CFE_PSP_GetCFETextSegmentInfo(cpuaddr *PtrToCFESegment, uint32 *SizeOfCFESegment)
